@@ -1,0 +1,49 @@
+# U-Haul Configuration
+
+# Google Photos API
+google_photos:
+  credentials_file: "credentials/google_photos_credentials.json"
+  token_file: "credentials/google_photos_token.json"
+  scopes:
+    - "https://www.googleapis.com/auth/photoslibrary.readonly"
+    - "https://www.googleapis.com/auth/photoslibrary.appendonly"
+
+# AWS S3 Glacier Deep Archive
+aws_s3:
+  bucket_name: "uhaul-photo-archive"
+  region: "us-east-1"
+  storage_class: "DEEP_ARCHIVE"
+  # AWS credentials from environment or ~/.aws/credentials
+
+# Migration settings
+migration:
+  # Only migrate files larger than this size (in MB)
+  min_file_size_mb: 10
+
+  # Batch size for downloads/uploads
+  batch_size: 50
+
+  # Delete from Google Photos after successful migration
+  delete_after_migration: false
+
+  # Local temporary directory for downloads
+  temp_dir: "temp_downloads"
+
+# Prefect workflow settings
+prefect:
+  # Schedule for automatic migration (cron format)
+  # Default: Every Sunday at 2 AM
+  schedule_cron: "0 2 * * 0"
+
+  # Work pool name
+  work_pool: "uhaul-pool"
+
+# Database for metadata tracking
+database:
+  url: "sqlite:///uhaul.db"
+
+# Web interface
+web:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
